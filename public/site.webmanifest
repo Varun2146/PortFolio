@@ -1,0 +1,8 @@
+{
+  "name": "Varun J — Portfolio",
+  "short_name": "Varun J",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }],
+  "theme_color": "#0F172A",
+  "background_color": "#0F172A",
+  "display": "standalone"
+}

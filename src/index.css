@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+html, body {
+  @apply bg-base text-slate-200;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.35);
+  color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0F172A; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #2563EB, #7C3AED);
+  border-radius: 999px;
+  border: 2px solid #0F172A;
+}
+
+/* Focus visibility for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #06B6D4;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@layer components {
+  .glass {
+    @apply bg-surface/60 backdrop-blur-xl border border-white/[0.06];
+  }
+
+  .glass-card {
+    @apply glass rounded-2xl shadow-glass transition-all duration-300;
+  }
+
+  .section-shell {
+    @apply relative mx-auto w-full max-w-6xl px-6 md:px-8 py-24 md:py-32;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-accent/90;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent bg-[length:200%_auto] animate-gradient-x;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-secondary px-6 py-3 text-sm font-semibold text-white shadow-glow transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 text-sm font-semibold text-slate-200 backdrop-blur transition-colors duration-300 hover:border-white/30 hover:bg-white/[0.07];
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Light theme overrides — dark mode is the primary, designed experience;  */
+/* light mode swaps the base surfaces while keeping the brand accents.     */
+/* ---------------------------------------------------------------------- */
+html.light body {
+  background: #F8FAFC;
+  color: #1E293B;
+}
+html.light .glass,
+html.light .glass-card {
+  background: rgba(255, 255, 255, 0.7) !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+html.light .bg-base { background: #F8FAFC !important; }
+html.light .bg-surface\/40 { background: rgba(255,255,255,0.6) !important; }
+html.light .text-white { color: #0F172A !important; }
+html.light .text-slate-200,
+html.light .text-slate-300 { color: #334155 !important; }
+html.light .text-muted { color: #64748B !important; }
+html.light .border-white\/10,
+html.light .border-white\/\[0\.06\] { border-color: rgba(15, 23, 42, 0.08) !important; }
+html.light .bg-white\/\[0\.03\],
+html.light .bg-white\/\[0\.05\] { background: rgba(15, 23, 42, 0.04) !important; }
+html.light ::-webkit-scrollbar-track { background: #F8FAFC; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
